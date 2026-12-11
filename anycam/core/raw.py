@@ -5,6 +5,7 @@ import json
 import os
 import math
 import struct
+import tempfile
 from contextlib import nullcontext
 from dataclasses import dataclass
 from pathlib import Path
@@ -113,11 +114,35 @@ def _cache_dir() -> Path:
     return Path(os.environ.get("ANYCAM_CACHE_DIR") or Path.home() / ".cache" / "anycam" / "raw")
 
 
+def _usable_cache_dir(preferred: Path) -> Path | None:
+    """The cache is an optimisation: if `preferred` is not writable (locked-down profile, read-only
+    medium, sandbox), fall back to the system temp dir, and give up quietly if that fails too."""
+    for cand in (preferred, Path(tempfile.gettempdir()) / "anycam-raw"):
+        try:
+            cand.mkdir(parents=True, exist_ok=True)
+            probe = cand / ".writable"
+            probe.write_bytes(b"1")
+            probe.unlink()
+            return cand
+        except OSError:
+            continue
+    return None
+
+
+def _decoder_stamp() -> bytes:
+    """The decoder's own source, or a build stamp when frozen (PyInstaller ships no .py on disk)."""
+    try:
+        return Path(__file__).read_bytes()
+    except OSError:
+        from .. import __version__
+        return f"frozen:{__version__}".encode()
+
+
 def _cache_key(raw_path: Path, half_size: bool) -> str:
     """The file (path, size, time) and the decoder: this module's source, LibRaw's version."""
     st = raw_path.stat()
     h = hashlib.sha1(f"{raw_path.resolve()}|{st.st_size}|{st.st_mtime_ns}|{half_size}|{rawpy.libraw_version}".encode())
-    h.update(Path(__file__).read_bytes())
+    h.update(_decoder_stamp())
     return h.hexdigest()
 
 
@@ -128,8 +153,9 @@ def load_raw(raw_path: Path, half_size: bool = False, cache: bool = True) -> Raw
     cache: keep the decode (16-bit, bit for bit what the decode gives) and reuse it while the file and this module are unchanged.
     """
     raw_path = Path(raw_path)
-    if cache:
-        d = _cache_dir(); f = d / (_cache_key(raw_path, half_size) + ".npz")
+    cache_dir = _usable_cache_dir(_cache_dir()) if cache else None
+    if cache_dir is not None:
+        d = cache_dir; f = d / (_cache_key(raw_path, half_size) + ".npz")
         if f.exists():
             try:
                 z = np.load(f)

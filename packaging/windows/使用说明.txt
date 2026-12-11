@@ -1,0 +1,51 @@
+﻿AnyCam Studio 1.4.0  ·  RealSensor -> VirtualSensor  ·  免安装 Windows 版
+
+【怎么运行】
+  双击 AnyCam.exe
+
+【重要】必须整个文件夹一起拷
+  本程序是 onedir 结构：AnyCam.exe 和 _internal\ 文件夹是一体的。
+  只拷 exe 会报错：Failed to load Python DLL '...\_internal\python313.dll'
+  请把整个 AnyCam 文件夹复制走（约 3.0 GB / 4866 个文件）。
+
+【第一次运行】
+  · Windows 可能提示“未知发布者” → 更多信息 → 仍要运行（本程序未做数字签名）。
+  · 首次启动会被 Defender 全量扫描 3 GB 文件，可能 1-3 分钟；之后 5-6 秒。
+  · 不需要管理员权限。放桌面、文档、D 盘都行，别放 Program Files。
+
+【必装：Adobe 相机配置文件】
+  本程序不自带、也不能分发 Adobe 的 .dcp 配置文件。
+  请安装免费的 Adobe DNG Converter（或 Lightroom / Camera Raw）：
+  https://helpx.adobe.com/camera-raw/using/adobe-dng-converter.html
+
+  默认安装位置（程序会自动在这里找）：
+  C:\ProgramData\Adobe\CameraRaw\CameraProfiles\Adobe Standard\
+
+  两条硬性要求：
+  1) 你照片的那台相机，必须有对应的 “型号 Adobe Standard.dcp”
+     （手机按镜头分文件，焦距要对得上）
+  2) 想用虚拟机身，还需要目标机型的配置：
+     fuji  = Fujifilm X100VI Adobe Standard.dcp
+     m9    = M9 Digital Camera Adobe Standard.dcp
+     m10r  = LEICA M10-R Adobe Standard.dcp
+     m240p = LEICA M (Typ 240) Adobe Standard.dcp
+     x2d   = Hasselblad 100-20-Coated6 Adobe Standard.dcp
+     oppo  = OPPO Find X9 Ultra wide camera 23mm f1.5 Adobe Standard.dcp
+     film / arri / llog 不需要目标配置
+
+  配置文件装在别处：在界面里「浏览…」指定，或设环境变量 ANYCAM_ADOBE_DIR。
+  没有对应配置 → 这台相机不能作为源，程序不会拿别的机型顶替。
+
+【机器要求】
+  · Windows 10 / 11 64 位
+  · 磁盘 3 GB 以上（另需缓存与输出空间）
+  · 内存建议 16 GB（61 MP 全尺寸更稳）
+  · 显卡可选：有 NVIDIA 卡自动走 CUDA；没有就把「设备」改成 cpu
+    （实测 16 MP 半尺寸 CPU 约 1.2 秒，全尺寸会明显更慢）
+
+【输出】
+  JPG 8 位 / PNG 8 位 / TIFF 16 位；色域 sRGB / P3 / Adobe RGB；
+  m9 / x2d / oppo 支持 HDR（HLG P3 16 位 PNG），oppo 支持 Ultra HDR JPEG。
+
+【出问题先看这里】
+  运行「环境自检.bat」，它会列出：_internal 是否完整、Adobe 配置数量、显卡状态。

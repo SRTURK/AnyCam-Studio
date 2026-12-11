@@ -53,6 +53,20 @@ python run_anycam.py film  --raw 你的照片.dng --dcp "你的相机 Adobe Stan
 
 查看全部选项见 `python run_anycam.py <子命令> --help`。
 
+## Windows 桌面版
+
+按 `FORAGENT.md` 配置 `.venv` 后，运行 `.\.venv\Scripts\python.exe AnyCamGUI.py` 打开 AnyCam Studio，也可以通过 `anycam.cmd` 使用同一环境运行命令行。
+
+在仓库根目录运行以下 PowerShell 命令，生成便携版：
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install pyinstaller
+.\.venv\Scripts\python.exe -m PyInstaller AnyCam.spec --noconfirm --clean
+Copy-Item -Path '.\packaging\windows\*' -Destination '.\dist\AnyCam'
+```
+
+双击 `AnyCam Studio.bat` 启动便携版。分发时请复制整个 `dist\AnyCam` 目录。使用说明和环境自检脚本随目录一并提供。
+
 ## 许可
 
 本项目以 [GNU GPL v3.0 或更高版本](LICENSE) 授权（GPL-3.0-or-later）。

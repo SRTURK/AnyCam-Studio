@@ -4,6 +4,11 @@ __pycache__/
 build/
 dist/
 .venv/
+/.cache/
+/anycam-raw/
+/pip-build-tracker-*/
+/pip-install-*/
+/torchinductor_*/
 # rendered images and test output never live in the repo
 *.png
 *.jpg
