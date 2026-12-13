@@ -6,7 +6,13 @@
 【重要】必须整个文件夹一起拷
   本程序是 onedir 结构：AnyCam.exe 和 _internal\ 文件夹是一体的。
   只拷 exe 会报错：Failed to load Python DLL '...\_internal\python313.dll'
-  请把整个 AnyCam 文件夹复制走（约 3.0 GB / 4866 个文件）。
+  请保留整个 AnyCam 文件夹，包括 _internal 下的资源和许可证文件。
+
+【版权与许可】
+  本版由 SRTURK 基于 benbaobaoshigemi 的 AnyCam 修改，按 GPL-3.0-or-later 提供，不提供担保。
+  点击窗口右上角「关于与许可」查看声明。完整条款见 _internal\LICENSE、_internal\NOTICE.md 和 _internal\licenses。
+  Fotufilm 胶片配置及改编数据 © 2026 MUAStudio Inc.，采用 CC BY-SA 4.0。
+  https://fotufilm.com · https://creativecommons.org/licenses/by-sa/4.0/
 
 【第一次运行】
   · Windows 可能提示“未知发布者” → 更多信息 → 仍要运行（本程序未做数字签名）。

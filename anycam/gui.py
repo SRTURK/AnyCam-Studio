@@ -17,6 +17,7 @@ import time
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
+from tkinter.scrolledtext import ScrolledText
 
 APP = "AnyCam Studio"
 VERSION = "1.4.0"
@@ -256,6 +257,7 @@ class App:
         ttk.Label(head, text=APP, style="Title.TLabel").pack(side="left")
         ttk.Label(head, text="  RealSensor → VirtualSensor · GPU 相机与胶片引擎",
                   style="Sub.TLabel").pack(side="left", pady=(6, 0))
+        ttk.Button(head, text="关于与许可", command=self._show_licenses).pack(side="right", padx=(12, 0))
         self.dev_badge = ttk.Label(head, text="检测中…", style="Sub.TLabel")
         self.dev_badge.pack(side="right", pady=(6, 0))
 
@@ -268,6 +270,43 @@ class App:
         self._build_left(left)
         self._build_right(right)
         self._build_footer()
+
+    def _show_licenses(self):
+        folder = Path(__file__).resolve().parent.parent
+        documents = {
+            "版权与第三方声明": "NOTICE.md",
+            "GNU GPL v3": "LICENSE",
+            "Fotufilm 声明": "licenses/Fotufilm-NOTICE.txt",
+            "Fotufilm 胶片配置": "licenses/FILM-PROFILES.txt",
+            "CC BY-SA 4.0": "licenses/CC-BY-SA-4.0.txt",
+            "Apache 2.0": "licenses/Apache-2.0.txt",
+            "资源授权记录": "docs/资源授权.md",
+        }
+        dialog = tk.Toplevel(self.root)
+        dialog.title(f"{APP} {VERSION} · 关于与许可")
+        dialog.transient(self.root)
+        dialog.configure(bg=BG)
+        choice = ttk.Combobox(dialog, values=list(documents), state="readonly")
+        choice.pack(fill="x", padx=16, pady=12)
+        body = ScrolledText(dialog, wrap="word", width=82, height=25, padx=12, pady=10)
+        body.pack(fill="both", expand=True, padx=16, pady=(0, 12))
+
+        def display_document(event=None):
+            path = folder / documents[choice.get()]
+            try:
+                content = path.read_text(encoding="utf-8")
+            except OSError as exc:
+                content = f"无法读取 {path}。\n{exc}"
+            body.configure(state="normal")
+            body.delete("1.0", "end")
+            body.insert("1.0", content)
+            body.configure(state="disabled")
+            body.yview_moveto(0)
+
+        choice.current(0)
+        choice.bind("<<ComboboxSelected>>", display_document)
+        dialog.bind("<Escape>", lambda event: dialog.destroy())
+        display_document()
 
     def _scroll_host(self, parent):
         outer = ttk.Frame(parent, width=470)

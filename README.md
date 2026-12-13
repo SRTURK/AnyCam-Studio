@@ -1,4 +1,9 @@
-# AnyCam
+# AnyCam Studio
+
+这是 SRTURK 在 [benbaobaoshigemi/AnyCam](https://github.com/benbaobaoshigemi/AnyCam/tree/a2f1ab7694b52b73743782a55517fb8a6560319f) 基础上维护的修改版。程序按 [GPL-3.0-or-later](LICENSE) 发布，按现状提供，不提供担保。第三方数据的许可及来源见 [NOTICE.md](NOTICE.md)。
+
+- 2026-12-11，SRTURK 添加 Windows 图形界面、启动脚本和 PyInstaller 打包配置，调整 RAW 缓存目录回退及打包后的缓存校验。
+- 2026-12-13，SRTURK 在桌面界面和便携版中加入版权、许可证及第三方数据说明。
 
 > Porting camera colour pipelines and spectral film models to any RAW via same-calibrator Dual-DCP cancellation (`RealSensor` → `VirtualSensor`) and calibration-only Single-DCP colorimetric transfer (`ForwardMatrix + HueSatMap` only, `LookTable`-free).
 
@@ -37,7 +42,7 @@ RealSensor RAW ─ 解马赛克 ─ [降噪／可选散景] ─ DualDcpBridge �
 - `docs/单DCP转移变换.md`：单程校正与连接空间定义。
 - `docs/散景.md`：可选的线性光景深散景预处理（`--bokeh`）。
 
-仓库不附带任何厂商原始文件或 Adobe 配置文件数据；所需的 Adobe Standard `.dcp` 在你本机运行时读取。
+程序在本机读取 Adobe Standard `.dcp`。仓库中的色彩表和白平衡数据另有来源，公开分发前请核对 [资源授权记录](docs/资源授权.md)。
 
 ## 使用
 
@@ -65,8 +70,10 @@ python run_anycam.py film  --raw 你的照片.dng --dcp "你的相机 Adobe Stan
 Copy-Item -Path '.\packaging\windows\*' -Destination '.\dist\AnyCam'
 ```
 
-双击 `AnyCam Studio.bat` 启动便携版。分发时请复制整个 `dist\AnyCam` 目录。使用说明和环境自检脚本随目录一并提供。
+双击 `AnyCam Studio.bat` 启动便携版。运行时需保留整个 `dist\AnyCam` 目录。使用说明和环境自检脚本随目录一并提供。
 
 ## 许可
 
-本项目以 [GNU GPL v3.0 或更高版本](LICENSE) 授权（GPL-3.0-or-later）。
+AnyCam 和 AnyCam Studio 的程序代码采用 [GNU GPL v3.0 或更高版本](LICENSE)。[Fotufilm](https://fotufilm.com) 胶片配置及其改编数据采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。详见 [第三方声明](NOTICE.md)。
+
+在线发布可执行版时，请在下载页同时提供该版本完整对应源码的免费下载入口，包括构建脚本和必要的修改文件。发布前还需核对随包依赖的分发条款，并解决授权记录中待确认的数据来源。

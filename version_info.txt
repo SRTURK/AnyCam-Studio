@@ -16,7 +16,7 @@ VSVersionInfo(
         StringStruct('FileDescription', 'AnyCam Studio - GPU camera & film engines'),
         StringStruct('FileVersion', '1.4.0.0'),
         StringStruct('InternalName', 'AnyCam'),
-        StringStruct('LegalCopyright', 'GPL-3.0-or-later'),
+        StringStruct('LegalCopyright', 'Copyright © 2026 benbaobaoshigemi and SRTURK (modifications) · GPL-3.0-or-later'),
         StringStruct('OriginalFilename', 'AnyCam.exe'),
         StringStruct('ProductName', 'AnyCam Studio'),
         StringStruct('ProductVersion', '1.4.0.0')

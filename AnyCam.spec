@@ -7,7 +7,14 @@ from PyInstaller.utils.hooks import collect_dynamic_libs, collect_submodules
 
 # `assets/` sits next to the package, and the engines resolve it as
 # Path(__file__).parent.parent.parent / "assets" -> sys._MEIPASS/assets when frozen.
-datas = [("assets", "assets"), ("anycam.ico", ".")]
+datas = [
+    ("assets", "assets"),
+    ("anycam.ico", "."),
+    ("LICENSE", "."),
+    ("NOTICE.md", "."),
+    ("licenses", "licenses"),
+    ("docs/资源授权.md", "docs"),
+]
 
 binaries = collect_dynamic_libs("torch") + collect_dynamic_libs("rawpy")
 
