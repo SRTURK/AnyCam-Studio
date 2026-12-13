@@ -1,9 +1,6 @@
 # AnyCam Studio
 
-这是 SRTURK 在 [benbaobaoshigemi/AnyCam](https://github.com/benbaobaoshigemi/AnyCam/tree/a2f1ab7694b52b73743782a55517fb8a6560319f) 基础上维护的修改版。程序按 [GPL-3.0-or-later](LICENSE) 发布，按现状提供，不提供担保。第三方数据的许可及来源见 [NOTICE.md](NOTICE.md)。
-
-- 2026-12-11，SRTURK 添加 Windows 图形界面、启动脚本和 PyInstaller 打包配置，调整 RAW 缓存目录回退及打包后的缓存校验。
-- 2026-12-13，SRTURK 在桌面界面和便携版中加入版权、许可证及第三方数据说明。
+这是在 [benbaobaoshigemi/AnyCam](https://github.com/benbaobaoshigemi/AnyCam/tree/a2f1ab7694b52b73743782a55517fb8a6560319f) 基础上维护的修改版。程序按 [GPL-3.0-or-later](LICENSE) 发布，按现状提供，不提供担保。第三方数据的许可及来源见 [NOTICE.md](NOTICE.md)。
 
 > Porting camera colour pipelines and spectral film models to any RAW via same-calibrator Dual-DCP cancellation (`RealSensor` → `VirtualSensor`) and calibration-only Single-DCP colorimetric transfer (`ForwardMatrix + HueSatMap` only, `LookTable`-free).
 
